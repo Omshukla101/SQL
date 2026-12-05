@@ -1,5 +1,6 @@
-const {Sequelize, DataTypes}= require('sequelize');
-const sequelize=require('../utils/connectDB');
+
+const { DataTypes } = require('sequelize');
+const sequelize = require('../utils/connectDB');
 
 const Student = sequelize.define('Student', {
     id: {
@@ -21,4 +22,4 @@ const Student = sequelize.define('Student', {
     }
 });
 
-exports = module.exports = Student;
+module.exports = Student;

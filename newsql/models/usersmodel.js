@@ -2,7 +2,7 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../utils/connectDB');
 
-const Student = sequelize.define('Student', {
+const User = sequelize.define('User', {
     id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
@@ -17,9 +17,14 @@ const Student = sequelize.define('Student', {
         allowNull: false,
         unique: true
     },
-    age: {
-        type: DataTypes.INTEGER
+    password: {
+        type: DataTypes.STRING(255),
+        allowNull: false
+    },
+    phone: {
+        type: DataTypes.STRING(15),
+        allowNull: false
     }
 });
 
-module.exports = Student;
+module.exports = User;

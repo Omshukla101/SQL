@@ -1,9 +1,12 @@
 
 const express = require('express');
 const app = express();
-
+const courseRoutes = require('./routers/courceRoutes');
 const sequelize = require('./utils/connectDB');
 
+const User = require('./models/User');
+
+require('..newsql/models');
 // Import all models
 const User = require('./models/User');
 const Bus = require('./models/Bus');
@@ -20,6 +23,7 @@ app.use(express.json());
 // Routes
 app.use('/users', userRoutes);
 app.use('/buses', busRoutes);
+app.use('/courses', courseRoutes);
 
 // Insert sample data
 const insertSampleData = async () => {
